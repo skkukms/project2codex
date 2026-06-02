@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+runs/
+wandb/
+*.onnx
+
+# Keep the distributed local checkpoint out of Git.
+ckpt/*.pt

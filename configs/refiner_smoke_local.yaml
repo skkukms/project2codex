@@ -1,0 +1,52 @@
+base_ckpt: ckpt/ffhq256_baseline.pt
+
+refiner:
+  channels_256: 16
+  channels_512: 12
+  channels_1024: 8
+  blocks_256: 1
+  blocks_512: 1
+  blocks_1024: 1
+  expansion: 2
+  residual_scale: 0.1
+
+training:
+  train_zip: /tmp/project2_sr_smoke.zip
+  crop_size: 64
+  batch_size: 1
+  total_images: 2
+  num_workers: 0
+  flip: true
+
+  lr_refiner: 0.0002
+  lr_discriminator: 0.0001
+  beta1: 0.0
+  beta2: 0.9
+  grad_clip_refiner: 5.0
+  grad_clip_discriminator: 20.0
+  augment: color,translation
+
+  ema_half_life: 10_000
+  ckpt_every: 100
+  log_every: 1
+  sample_n: 1
+  sample_seed: 12345
+  seed: 42
+
+losses:
+  reconstruction_weight: 1.0
+  intermediate_weight: 0.5
+  edge_weight: 0.1
+  consistency_weight: 0.1
+  adversarial_weight: 0.0
+  generated_consistency_weight: 0.0
+  adversarial_start_images: 0
+  adversarial_ramp_images: 0
+  r1_gamma: 1.0
+  r1_lazy_every: 32
+
+wandb:
+  mode: disabled
+
+out:
+  run_dir: /tmp/project2_sr_smoke_run

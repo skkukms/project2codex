@@ -1,0 +1,57 @@
+base_ckpt: /content/drive/MyDrive/project2/ckpt/ffhq256_baseline.pt
+
+refiner:
+  channels_256: 64
+  channels_512: 48
+  channels_1024: 32
+  blocks_256: 8
+  blocks_512: 3
+  blocks_1024: 2
+  expansion: 2
+  residual_scale: 0.1
+
+training:
+  train_zip: /content/drive/MyDrive/project2/train_50k_1024.zip
+  crop_size: 512
+  batch_size: 2
+  total_images: 100_000
+  num_workers: 4
+  flip: true
+
+  lr_refiner: 0.00005
+  lr_discriminator: 0.0001
+  beta1: 0.0
+  beta2: 0.9
+  grad_clip_refiner: 5.0
+  grad_clip_discriminator: 20.0
+  augment: color,translation
+
+  ema_half_life: 10_000
+  ckpt_every: 5_000
+  log_every: 50
+  sample_n: 4
+  sample_seed: 12345
+  seed: 42
+
+losses:
+  reconstruction_weight: 1.0
+  intermediate_weight: 0.5
+  edge_weight: 0.1
+  consistency_weight: 0.1
+  adversarial_weight: 0.005
+  generated_consistency_weight: 0.1
+  adversarial_start_images: 0
+  adversarial_ramp_images: 30_000
+  r1_gamma: 1.0
+  r1_lazy_every: 32
+
+wandb:
+  project: ffhqgen-sr
+  name: refiner_1024_adversarial
+  mode: online
+  login: true
+  api_key_env: WANDB_API_KEY
+  entity: null
+
+out:
+  run_dir: /content/drive/MyDrive/project2/runs/refiner_1024_adversarial
